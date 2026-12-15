@@ -97,13 +97,16 @@ export function AppProvider({ children }) {
   const awardPoints = useCallback(
     (actionKey, points, label) => {
       if (pointActions.includes(actionKey)) return false;
-      setPointActions((prev) => [...prev, actionKey]);
+      setPointActions((prev) =>
+        prev.includes(actionKey) ? prev : [...prev, actionKey]
+      );
       setUserPoints((prev) => prev + points);
       if (label) {
-        setUserAchievements((prev) => [
-          { id: actionKey, label, points, time: new Date().toISOString() },
-          ...prev,
-        ]);
+        setUserAchievements((prev) =>
+          prev.some((a) => a.id === actionKey)
+            ? prev
+            : [{ id: actionKey, label, points, time: new Date().toISOString() }, ...prev]
+        );
       }
       return true;
     },
@@ -114,27 +117,26 @@ export function AppProvider({ children }) {
   const toggleFavorite = useCallback(
     (productId) => {
       const product = products.find((p) => p.id === productId);
-      setFavorites((prev) => {
-        const exists = prev.includes(productId);
-        const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
-        if (!exists && product) {
-          setCategoryScores((scores) => ({
-            ...scores,
-            [product.category]: (scores[product.category] || 0) + 3,
-          }));
-          setLocationScores((locs) => ({
-            ...locs,
-            [product.location]: (locs[product.location] || 0) + 2,
-          }));
-          awardPoints(`fav-${productId}`, 10, `Menyukai "${product.name}"`);
-          showToast(`"${product.name}" ditambahkan ke favorit`);
-        } else if (product) {
-          showToast(`"${product.name}" dihapus dari favorit`, 'info');
-        }
-        return next;
-      });
+      const exists = favorites.includes(productId);
+      setFavorites((prev) =>
+        exists ? prev.filter((id) => id !== productId) : [...prev, productId]
+      );
+      if (!exists && product) {
+        setCategoryScores((scores) => ({
+          ...scores,
+          [product.category]: (scores[product.category] || 0) + 3,
+        }));
+        setLocationScores((locs) => ({
+          ...locs,
+          [product.location]: (locs[product.location] || 0) + 2,
+        }));
+        awardPoints(`fav-${productId}`, 10, `Menyukai "${product.name}"`);
+        showToast(`"${product.name}" ditambahkan ke favorit`);
+      } else if (product) {
+        showToast(`"${product.name}" dihapus dari favorit`, 'info');
+      }
     },
-    [products, setFavorites, setCategoryScores, setLocationScores, awardPoints, showToast]
+    [products, favorites, setFavorites, setCategoryScores, setLocationScores, awardPoints, showToast]
   );
 
   const trackProductView = useCallback(
