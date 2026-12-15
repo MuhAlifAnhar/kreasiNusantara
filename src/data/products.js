@@ -184,9 +184,9 @@ export const PRODUCTS = [
     story:
       'Mengangkat filosofi "Sipakatau, Sipakainge, Sipakalebbi" yang ditulis dalam aksara Lontara sebagai pengingat nilai saling memanusiakan.',
     image:
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
       'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-5',
@@ -209,9 +209,9 @@ export const PRODUCTS = [
     story:
       'Proses pewarnaan alami memakan waktu 5 hari pencelupan untuk menghasilkan warna terracotta dan hijau hutan yang tidak mudah pudar.',
     image:
-      'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
     ],
     creatorId: 'creator-6',
     creatorName: 'Wastra Anging Mammiri',
@@ -307,9 +307,9 @@ export const PRODUCTS = [
     story:
       'Pinisi telah diakui UNESCO sebagai Warisan Budaya Takbenda. Miniatur ini dibuat oleh keturunan pembuat perahu tradisional di pesisir Makassar.',
     image:
-      'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGXbOiLrcB8lK4kKf1JcxxYAXxMCZdh1Qb4-gmEfZTcyf61m7KEGOqKbDk&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGXbOiLrcB8lK4kKf1JcxxYAXxMCZdh1Qb4-gmEfZTcyf61m7KEGOqKbDk&s=10',
       'https://images.unsplash.com/photo-1513519245088-029295095038?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-7',
@@ -332,9 +332,9 @@ export const PRODUCTS = [
     story:
       'Daun lontar yang dahulu digunakan untuk menulis naskah kuno kini diolah menjadi kriya ramah lingkungan oleh pengrajin pesisir.',
     image:
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3sIgwMY4YPI9NN7ac1_04ycc6v2lJuzcc7pI3Zg1FRrVrniWu3GPj0JY&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3sIgwMY4YPI9NN7ac1_04ycc6v2lJuzcc7pI3Zg1FRrVrniWu3GPj0JY&s=10',
     ],
     creatorId: 'creator-8',
     creatorName: 'Anyaman Lontar Takalar',
