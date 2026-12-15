@@ -10,9 +10,9 @@ export const PRODUCTS = [
     story:
       'Diracik menggunakan lesung batu tradisional sebelum dikemas vakum, menjaga aroma ketumbar, jintan, dan lengkuas tetap kuat seperti sajian di warung legendaris Somba Opu.',
     image:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/021ba74771cb88476b7bbea6a70762fd',
     gallery: [
-      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/021ba74771cb88476b7bbea6a70762fd',
       'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-1',
@@ -35,9 +35,9 @@ export const PRODUCTS = [
     story:
       'Dipanen oleh petani lokal Toraja dengan metode petik merah, lalu dijemur di atas para-para bambu selama 14 hari untuk menghasilkan kejernihan rasa yang khas.',
     image:
-      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHs4hwUlpxOHuMQhGKd4nR6gPB64kWbq8WqWLM6htLyg&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHs4hwUlpxOHuMQhGKd4nR6gPB64kWbq8WqWLM6htLyg&s=10',
       'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-2',
@@ -52,7 +52,7 @@ export const PRODUCTS = [
   },
   {
     id: 'prod-03',
-    name: 'Kue Baruasa Kelapa Sangrai (Isi 20)',
+    name: 'Kue Baruasa Kelapa Sangrai (Isi 20)', //ya
     price: 38000,
     category: 'Kuliner',
     description:
@@ -60,9 +60,9 @@ export const PRODUCTS = [
     story:
       'Baruasa selalu hadir dalam setiap perayaan adat Bugis-Makassar sebagai simbol keharmonisan keluarga. Dipanggang perlahan tanpa bahan pengawet.',
     image:
-      'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVvIrng3ap7YX0BTYqN94nKXfa57_rI6icoyu7H3pq0A&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVvIrng3ap7YX0BTYqN94nKXfa57_rI6icoyu7H3pq0A&s=10',
       'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-3',
@@ -159,9 +159,9 @@ export const PRODUCTS = [
     story:
       'Motif Balo Tettong melambangkan keteguhan prinsip dan kejujuran. Setiap lembar membutuhkan waktu tenun hingga 14 hari oleh pengrajin di Wajo.',
     image:
-      'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
+      'https://www.karyakreatifindonesia.co.id/en/download/cHJvZHVjdDpwcm9kdWN0cy9pbWFnZXMvem9uMDY2NjItR3dHUnZGWi0yMDIyMDUyOC5qcGc=',
     gallery: [
-      'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
+      'https://www.karyakreatifindonesia.co.id/en/download/cHJvZHVjdDpwcm9kdWN0cy9pbWFnZXMvem9uMDY2NjItR3dHUnZGWi0yMDIyMDUyOC5qcGc=',
       'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-4',
