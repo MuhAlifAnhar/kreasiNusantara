@@ -171,11 +171,11 @@ export default function Navbar() {
           </Link>
 
           <Link
-            to="/explore"
+            to="/admin"
             className="ml-1 inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#123B2A] px-4 text-xs font-semibold text-[#F7F4EC] shadow-xs transition hover:bg-[#1B523B]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#C9A96E]" />
-            <span>Jelajahi</span>
+            <User className="h-3.5 w-3.5 text-[#C9A96E]" />
+            <span>Admin</span>
           </Link>
         </div>
 
@@ -245,12 +245,12 @@ export default function Navbar() {
               Riwayat Pesanan
             </Link>
             <Link
-              to="/explore"
+              to="/admin"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#C66B45] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#123B2A] px-4 py-2.5 text-sm font-semibold text-[#F7F4EC]"
             >
-              <Sparkles className="h-4 w-4" />
-              <span>Jelajahi Sekarang</span>
+              <User className="h-4 w-4 text-[#C9A96E]" />
+              <span>Admin</span>
             </Link>
           </nav>
         </div>
