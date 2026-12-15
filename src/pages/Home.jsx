@@ -19,6 +19,13 @@ export default function Home() {
   const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 8);
   const featuredCreators = creators.slice(0, 4);
 
+  const heroProducts = [
+    products.find((p) => p.category === 'Fesyen') || products[0],
+    products.find((p) => p.category === 'Kuliner') || products[1],
+    products.find((p) => p.category === 'Kriya') || products[2],
+    products.find((p) => p.category === 'Seni') || products[3],
+  ].filter(Boolean);
+
   return (
     <div className="animate-fade-in">
       {/* 1. HERO SECTION */}
@@ -64,41 +71,61 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <div className="overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md">
-                    <img
-                      src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"
-                      alt="Kain Tenun Sutra Sengkang"
-                      onError={handleImageError}
-                      className="aspect-[4/5] w-full object-cover"
-                    />
-                  </div>
-                  <div className="overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md">
-                    <img
-                      src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80"
-                      alt="Kopi Arabika Toraja"
-                      onError={handleImageError}
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </div>
+                  {heroProducts[0] && (
+                    <Link
+                      to={`/product/${heroProducts[0].id}`}
+                      className="block overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md transition hover:shadow-xl"
+                    >
+                      <img
+                        src={heroProducts[0].image}
+                        alt={heroProducts[0].name}
+                        onError={handleImageError}
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                    </Link>
+                  )}
+                  {heroProducts[1] && (
+                    <Link
+                      to={`/product/${heroProducts[1].id}`}
+                      className="block overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md transition hover:shadow-xl"
+                    >
+                      <img
+                        src={heroProducts[1].image}
+                        alt={heroProducts[1].name}
+                        onError={handleImageError}
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </Link>
+                  )}
                 </div>
 
                 <div className="space-y-4 pt-8">
-                  <div className="overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md">
-                    <img
-                      src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=80"
-                      alt="Miniatur Kapal Pinisi"
-                      onError={handleImageError}
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </div>
-                  <div className="overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md">
-                    <img
-                      src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80"
-                      alt="Lukisan Budaya Sulawesi"
-                      onError={handleImageError}
-                      className="aspect-[4/5] w-full object-cover"
-                    />
-                  </div>
+                  {heroProducts[2] && (
+                    <Link
+                      to={`/product/${heroProducts[2].id}`}
+                      className="block overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md transition hover:shadow-xl"
+                    >
+                      <img
+                        src={heroProducts[2].image}
+                        alt={heroProducts[2].name}
+                        onError={handleImageError}
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </Link>
+                  )}
+                  {heroProducts[3] && (
+                    <Link
+                      to={`/product/${heroProducts[3].id}`}
+                      className="block overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-md transition hover:shadow-xl"
+                    >
+                      <img
+                        src={heroProducts[3].image}
+                        alt={heroProducts[3].name}
+                        onError={handleImageError}
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
