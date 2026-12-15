@@ -38,7 +38,7 @@ export default function Navbar() {
   const { favorites, cartCount, comparison } = useApp();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#242722]/10 bg-[#F7F4EC]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#242722]/10 bg-[#F7F4EC]/85 shadow-xs backdrop-blur-lg transition-all">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link

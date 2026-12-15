@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Heart, MapPin, ArrowUpRight, ShoppingBag, Scale } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatRupiah, handleImageError } from '../../utils/formatters';
+import Tilt3DCard from '../common/Tilt3DCard';
 
 export default function ProductCard({ product }) {
   const { isFavorite, toggleFavorite, addToCart, comparison, toggleCompare } = useApp();
@@ -9,7 +10,8 @@ export default function ProductCard({ product }) {
   const compared = comparison.includes(product.id);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#242722]/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Tilt3DCard maxTilt={5} className="h-full">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-xs transition-shadow duration-300 hover:shadow-2xl">
       {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#EDE7D9]">
         <Link to={`/product/${product.id}`} className="block h-full w-full">
@@ -102,6 +104,7 @@ export default function ProductCard({ product }) {
           </div>
         </div>
       </div>
-    </article>
+      </article>
+    </Tilt3DCard>
   );
 }

@@ -3,7 +3,8 @@ import { Compass, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#242722]/10 bg-[#123B2A] text-[#F7F4EC]">
+    <footer className="relative overflow-hidden border-t border-[#242722]/10 bg-[#123B2A] text-[#F7F4EC]">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#C9A96E]/15" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}

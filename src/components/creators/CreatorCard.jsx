@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, ArrowRight } from 'lucide-react';
 import { handleImageError } from '../../utils/formatters';
+import Tilt3DCard from '../common/Tilt3DCard';
 
 export default function CreatorCard({ creator }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#242722]/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Tilt3DCard maxTilt={5} className="h-full">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#242722]/10 bg-white shadow-xs transition-shadow duration-300 hover:shadow-2xl">
       {/* Cover */}
       <div className="relative h-36 overflow-hidden bg-[#123B2A]">
         <img
@@ -62,6 +64,7 @@ export default function CreatorCard({ creator }) {
           </Link>
         </div>
       </div>
-    </article>
+      </article>
+    </Tilt3DCard>
   );
 }
