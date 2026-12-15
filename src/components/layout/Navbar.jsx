@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Heart, Sparkles, Compass, ShoppingBag } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Heart,
+  Sparkles,
+  Compass,
+  ShoppingBag,
+  ClipboardList,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 const NAV_LINKS = [
   { to: '/', label: 'Beranda' },
-  { to: '/explore', label: 'Jelajahi Produk' },
+  { to: '/explore', label: 'Produk' },
   { to: '/creators', label: 'Kreator' },
   { to: '/map', label: 'Peta UMKM' },
-  { to: '/recommendations', label: 'Rekomendasi' },
-  { to: '/about', label: 'Tentang Kami' },
+  { to: '/about', label: 'Tentang' },
 ];
 
 export default function Navbar() {
@@ -46,7 +53,7 @@ export default function Navbar() {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-[#123B2A]/10 text-[#123B2A] font-semibold'
                     : 'text-[#242722]/80 hover:bg-[#123B2A]/5 hover:text-[#123B2A]'
@@ -59,41 +66,50 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Link
-            to="/cart"
-            className="relative flex items-center gap-1.5 rounded-lg border border-[#242722]/15 bg-white/70 px-3 py-2 text-sm font-medium text-[#242722] transition hover:border-[#123B2A] hover:text-[#123B2A]"
-            title="Keranjang Belanja"
+            to="/my-orders"
+            className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#242722]/15 bg-white/80 px-3 text-xs font-semibold text-[#242722] transition hover:border-[#123B2A] hover:text-[#123B2A]"
+            title="Riwayat Pesanan"
           >
-            <ShoppingBag className="h-4 w-4 text-[#123B2A]" />
-            <span>Keranjang</span>
-            {cartCount > 0 && (
-              <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#123B2A] px-1.5 text-[11px] font-semibold text-[#F7F4EC]">
-                {cartCount}
-              </span>
-            )}
+            <ClipboardList className="h-4 w-4 text-[#123B2A]" />
+            <span>Pesanan</span>
           </Link>
 
           <Link
             to="/recommendations"
-            className="relative flex items-center gap-1.5 rounded-lg border border-[#242722]/15 bg-white/70 px-3 py-2 text-sm font-medium text-[#242722] transition hover:border-[#C66B45] hover:text-[#C66B45]"
-            title="Produk Favorit & Rekomendasi"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/80 text-[#242722] transition hover:border-[#C66B45] hover:text-[#C66B45]"
+            title="Favorit & Rekomendasi"
+            aria-label="Favorit & Rekomendasi"
           >
             <Heart className="h-4 w-4 text-[#C66B45]" />
-            <span>Favorit</span>
             {favorites.length > 0 && (
-              <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C66B45] px-1.5 text-[11px] font-semibold text-white">
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C66B45] px-1 text-[10px] font-bold text-white">
                 {favorites.length}
               </span>
             )}
           </Link>
 
           <Link
-            to="/explore"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#123B2A] px-4 py-2 text-sm font-semibold text-[#F7F4EC] shadow-sm transition hover:bg-[#1B523B]"
+            to="/cart"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/80 text-[#242722] transition hover:border-[#123B2A] hover:text-[#123B2A]"
+            title="Keranjang Belanja"
+            aria-label="Keranjang Belanja"
           >
-            <Sparkles className="h-4 w-4 text-[#C9A96E]" />
-            <span>Jelajahi Sekarang</span>
+            <ShoppingBag className="h-4 w-4 text-[#123B2A]" />
+            {cartCount > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#123B2A] px-1 text-[10px] font-bold text-[#F7F4EC]">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            to="/explore"
+            className="ml-1 inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#123B2A] px-4 text-xs font-semibold text-[#F7F4EC] shadow-xs transition hover:bg-[#1B523B]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#C9A96E]" />
+            <span>Jelajahi</span>
           </Link>
         </div>
 
