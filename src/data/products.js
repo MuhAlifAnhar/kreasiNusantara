@@ -85,9 +85,9 @@ export const PRODUCTS = [
     story:
       'Keunikan Pallubasa terletak pada taburan kelapa sangrai halus yang memberi tekstur kaya dan aroma khas pesisir Makassar.',
     image:
-      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7r98u-ltwoe0yqhdvp48',
     gallery: [
-      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7r98u-ltwoe0yqhdvp48',
     ],
     creatorId: 'creator-1',
     creatorName: 'Dapur Daeng Rempah',
@@ -109,9 +109,9 @@ export const PRODUCTS = [
     story:
       'Jalangkote adalah camilan sore wajib warga Makassar sejak era pelabuhan niaga. Dikemas beku agar mudah digoreng hangat kapan saja.',
     image:
-      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7rasg-m53r7e0dttw84f',
     gallery: [
-      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7rasg-m53r7e0dttw84f',
     ],
     creatorId: 'creator-3',
     creatorName: 'Kue Tradisional Baji Pamai',
@@ -133,9 +133,9 @@ export const PRODUCTS = [
     story:
       'Dirancang untuk penikmat kopi aktif yang tetap menginginkan cita rasa otentik dataran tinggi Toraja dalam hitungan menit.',
     image:
-      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134201-23030-h4b11282wxovc2',
     gallery: [
-      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134201-23030-h4b11282wxovc2',
     ],
     creatorId: 'creator-2',
     creatorName: 'Kopi Puncak Rantepao',
@@ -209,9 +209,9 @@ export const PRODUCTS = [
     story:
       'Proses pewarnaan alami memakan waktu 5 hari pencelupan untuk menghasilkan warna terracotta dan hijau hutan yang tidak mudah pudar.',
     image:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW5kLPCFRcbmKb99QbC08xwPSBwBDUCwStkPR5xZ2SgFG1b_h4azVjuUk&s=10',
     gallery: [
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTR2MUkeyj58KJitx2d8sW61bP7VI8VJVVJZZ5DZkyF6C0u788OMdPKus&s=10',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW5kLPCFRcbmKb99QbC08xwPSBwBDUCwStkPR5xZ2SgFG1b_h4azVjuUk&s=10',
     ],
     creatorId: 'creator-6',
     creatorName: 'Wastra Anging Mammiri',
@@ -233,9 +233,9 @@ export const PRODUCTS = [
     story:
       'Dirancang agar kain tradisional dapat masuk ke ruang kerja modern tanpa kehilangan keanggunan teksturnya.',
     image:
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+      'https://idajashari.com/wp-content/uploads/2025/10/IMG-20251023-WA0006.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+      'https://idajashari.com/wp-content/uploads/2025/10/IMG-20251023-WA0006.jpg',
     ],
     creatorId: 'creator-5',
     creatorName: 'Lontara Studio Apparel',
@@ -257,9 +257,9 @@ export const PRODUCTS = [
     story:
       'Setiap potongan kain tenun dipilih secara kurasi sehingga tidak ada dua tas yang memiliki pola persis sama.',
     image:
-      'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGxzP6OZAuv_aiUQJUNntCWRv5r7Un2TEULOAlBgI9bAhP3ceustQZa2gl&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGxzP6OZAuv_aiUQJUNntCWRv5r7Un2TEULOAlBgI9bAhP3ceustQZa2gl&s=10',
     ],
     creatorId: 'creator-6',
     creatorName: 'Wastra Anging Mammiri',
@@ -281,9 +281,9 @@ export const PRODUCTS = [
     story:
       'Motif Makalu secara tradisional digunakan dalam upacara adat sebagai simbol keagungan dan penghormatan kepada tamu.',
     image:
-      'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE_3jdVbq_bzDn7QQkWnJcSHD987HZzzc8Hs4GW_mQQT7uiW08Es6MdnlM&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE_3jdVbq_bzDn7QQkWnJcSHD987HZzzc8Hs4GW_mQQT7uiW08Es6MdnlM&s=10',
     ],
     creatorId: 'creator-4',
     creatorName: 'Tenun Sutra Lagosi',
@@ -356,9 +356,9 @@ export const PRODUCTS = [
     story:
       'Dalam budaya Toraja, motif Pa’barre Allo melambangkan sumber kehidupan dan kebijaksanaan yang menerangi rumah tangga.',
     image:
-      'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=900&q=80',
+      'https://toraja.info/wp-content/uploads/2024/02/Ragam-Motif-Ukiran-Toraja-Passura-Toraja.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=900&q=80',
+      'https://toraja.info/wp-content/uploads/2024/02/Ragam-Motif-Ukiran-Toraja-Passura-Toraja.jpg',
     ],
     creatorId: 'creator-9',
     creatorName: 'Ukiran Kayu Tongkonan',
@@ -380,9 +380,9 @@ export const PRODUCTS = [
     story:
       'Membutuhkan ketelitian tinggi dan pinset khusus untuk menegakkan tujuh layar Pinisi di dalam botol kaca.',
     image:
-      'https://images.unsplash.com/photo-1513519245088-029295095038?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/11a2dd00611c308a3dfa5318f1a31692',
     gallery: [
-      'https://images.unsplash.com/photo-1513519245088-029295095038?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/11a2dd00611c308a3dfa5318f1a31692',
     ],
     creatorId: 'creator-7',
     creatorName: 'Galeri Pinisi Nusantara',
@@ -404,9 +404,9 @@ export const PRODUCTS = [
     story:
       'Menghadirkan sentuhan hangat material alami Sulawesi ke meja makan modern.',
     image:
-      'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq0aUjSeO1rRB10ZWTsxIrtKBtW-M38huG71s2OW674A&s',
     gallery: [
-      'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq0aUjSeO1rRB10ZWTsxIrtKBtW-M38huG71s2OW674A&s',
     ],
     creatorId: 'creator-8',
     creatorName: 'Anyaman Lontar Takalar',
@@ -428,9 +428,9 @@ export const PRODUCTS = [
     story:
       'Motif Pa’tedong melambangkan kesejahteraan dan ketekunan bekerja dalam tradisi masyarakat Toraja.',
     image:
-      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7r992-lvjp5yegdhjb73',
     gallery: [
-      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80',
+      'https://down-id.img.susercontent.com/file/id-11134207-7r992-lvjp5yegdhjb73',
     ],
     creatorId: 'creator-9',
     creatorName: 'Ukiran Kayu Tongkonan',
@@ -454,9 +454,9 @@ export const PRODUCTS = [
     story:
       'Tari Pakarena melambangkan kesetiaan dan kelembutan perempuan Makassar di tengah kerasnya ombak lautan.',
     image:
-      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80',
+      'https://i.pinimg.com/736x/d1/c5/4c/d1c54c8269d4ffe039605fa282e2f3ec.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80',
+      'https://i.pinimg.com/736x/d1/c5/4c/d1c54c8269d4ffe039605fa282e2f3ec.jpg',
     ],
     creatorId: 'creator-10',
     creatorName: 'Sanggar Seni Somba Opu',
@@ -478,9 +478,9 @@ export const PRODUCTS = [
     story:
       'Menghidupkan kembali aksara Lontara sebagai elemen desain grafis kontemporer yang dapat dinikmati di ruang kerja maupun galeri rumah.',
     image:
-      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
+      'https://siplah.blibli.com/data/images/SMGT-0001-00022/583a5e56-9490-4583-858c-e91ea507f696.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
+      'https://siplah.blibli.com/data/images/SMGT-0001-00022/583a5e56-9490-4583-858c-e91ea507f696.jpg',
     ],
     creatorId: 'creator-11',
     creatorName: 'Kolektif Visual Lontara',
@@ -502,9 +502,9 @@ export const PRODUCTS = [
     story:
       'Diambil setelah menunggu tiga hari cuaca cerah di dermaga Paotere, merekam denyut nadi pelabuhan rakyat tertua di Makassar.',
     image:
-      'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80',
+      'https://img.lazcdn.com/g/p/1dec41a7d7cfea2510bdc883675368ee.jpg_720x720q80.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80',
+      'https://img.lazcdn.com/g/p/1dec41a7d7cfea2510bdc883675368ee.jpg_720x720q80.jpg',
     ],
     creatorId: 'creator-12',
     creatorName: 'Lensa Pesisir Celebes',
@@ -526,9 +526,9 @@ export const PRODUCTS = [
     story:
       'Mengvisualisasikan kisah Sawerigading dan pelayaran epiknya dengan gaya ilustrasi editorial modern.',
     image:
-      'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6cFM5AQXxRqU8YJZxOOhFW6Ord-8GYCf6aM3XkBh0c8OmWcR9rPLR7Tls&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6cFM5AQXxRqU8YJZxOOhFW6Ord-8GYCf6aM3XkBh0c8OmWcR9rPLR7Tls&s=10',
     ],
     creatorId: 'creator-11',
     creatorName: 'Kolektif Visual Lontara',
@@ -550,9 +550,9 @@ export const PRODUCTS = [
     story:
       'Dilukis langsung secara plein-air di halaman dalam Benteng Fort Rotterdam.',
     image:
-      'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ9t_a9LxMVDquhw5hNGaAdhvCtkuYpt5KC4Rl71Vl959dOtDWN6HnPsHg&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ9t_a9LxMVDquhw5hNGaAdhvCtkuYpt5KC4Rl71Vl959dOtDWN6HnPsHg&s=10',
     ],
     creatorId: 'creator-10',
     creatorName: 'Sanggar Seni Somba Opu',
@@ -574,9 +574,9 @@ export const PRODUCTS = [
     story:
       'Sebuah penghormatan visual bagi tangan-tangan yang merawat tradisi kopi di dataran tinggi Sulawesi.',
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnpKA-6G0u8TpXFY2PqR1t3XZEyhS2ID34MUzXwSudrE8wPuII2d3rxteE&s=10',
     gallery: [
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnpKA-6G0u8TpXFY2PqR1t3XZEyhS2ID34MUzXwSudrE8wPuII2d3rxteE&s=10',
     ],
     creatorId: 'creator-12',
     creatorName: 'Lensa Pesisir Celebes',
