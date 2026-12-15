@@ -1,8 +1,8 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, PackageOpen } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
-import { CATEGORIES, REGIONS } from '../data/categories';
+import { REGIONS } from '../data/categories';
+import { useApp } from '../context/AppContext';
 import ProductCard from '../components/products/ProductCard';
 
 const PRICE_RANGES = [
@@ -13,6 +13,7 @@ const PRICE_RANGES = [
 ];
 
 export default function Explore() {
+  const { products, categories } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || 'Semua';
 
@@ -31,7 +32,7 @@ export default function Explore() {
   const filteredProducts = useMemo(() => {
     const range = PRICE_RANGES.find((r) => r.id === priceRange) || PRICE_RANGES[0];
 
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchSearch =
         product.name.toLowerCase().includes(search.toLowerCase()) ||
         product.creatorName.toLowerCase().includes(search.toLowerCase()) ||
@@ -51,7 +52,7 @@ export default function Explore() {
       if (sortBy === 'price-desc') return b.price - a.price;
       return new Date(b.createdAt) - new Date(a.createdAt);
     });
-  }, [search, selectedCategory, selectedLocation, priceRange, sortBy]);
+  }, [products, search, selectedCategory, selectedLocation, priceRange, sortBy]);
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProducts.length;
@@ -113,7 +114,7 @@ export default function Explore() {
               className="w-full rounded-xl border border-[#242722]/15 bg-[#F7F4EC]/50 px-3.5 py-2.5 text-sm text-[#242722] focus:border-[#123B2A] focus:bg-white focus:outline-none"
             >
               <option value="Semua">Semua Kategori</option>
-              {CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <option key={c.id} value={c.name}>
                   {c.name}
                 </option>

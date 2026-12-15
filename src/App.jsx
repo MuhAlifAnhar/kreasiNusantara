@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -14,29 +14,51 @@ import MapPage from './pages/Map';
 import Recommendations from './pages/Recommendations';
 import About from './pages/About';
 
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminCreators from './pages/admin/AdminCreators';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminArticles from './pages/admin/AdminArticles';
+
+function PublicLayout({ children }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-[#F7F4EC] text-[#242722]">
+      <Navbar />
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AppProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-[#F7F4EC] text-[#242722]">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/explore" element={<Explore />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/creators" element={<Creators />} />
-              <Route path="/creator/:id" element={<CreatorDetail />} />
-              <Route path="/map" element={<MapPage />} />
-              <Route path="/recommendations" element={<Recommendations />} />
-              <Route path="/about" element={<About />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </main>
-          <Footer />
-          <Toast />
-        </div>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+          <Route path="/explore" element={<PublicLayout><Explore /></PublicLayout>} />
+          <Route path="/product/:id" element={<PublicLayout><ProductDetail /></PublicLayout>} />
+          <Route path="/creators" element={<PublicLayout><Creators /></PublicLayout>} />
+          <Route path="/creator/:id" element={<PublicLayout><CreatorDetail /></PublicLayout>} />
+          <Route path="/map" element={<PublicLayout><MapPage /></PublicLayout>} />
+          <Route path="/recommendations" element={<PublicLayout><Recommendations /></PublicLayout>} />
+          <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
+
+          {/* Admin Routes */}
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/creators" element={<AdminCreators />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
+          <Route path="/admin/articles" element={<AdminArticles />} />
+
+          <Route path="*" element={<PublicLayout><Home /></PublicLayout>} />
+        </Routes>
+        <Toast />
       </HashRouter>
     </AppProvider>
   );

@@ -9,16 +9,15 @@ import {
   Layers,
   Map as MapIcon,
 } from 'lucide-react';
-import { CATEGORIES } from '../data/categories';
-import { PRODUCTS } from '../data/products';
-import { CREATORS } from '../data/creators';
+import { useApp } from '../context/AppContext';
 import ProductCard from '../components/products/ProductCard';
 import CreatorCard from '../components/creators/CreatorCard';
 import { handleImageError } from '../utils/formatters';
 
 export default function Home() {
-  const featuredProducts = PRODUCTS.filter((p) => p.isFeatured).slice(0, 8);
-  const featuredCreators = CREATORS.slice(0, 4);
+  const { products, creators, categories } = useApp();
+  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 8);
+  const featuredCreators = creators.slice(0, 4);
 
   return (
     <div className="animate-fade-in">
@@ -129,7 +128,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <Link
                 key={cat.id}
                 to={`/explore?category=${cat.name}`}
@@ -293,17 +292,17 @@ export default function Home() {
             {[
               {
                 icon: Store,
-                value: `${CREATORS.length}`,
+                value: `${creators.length}`,
                 label: 'Pelaku Usaha Terkurasi',
               },
               {
                 icon: Package,
-                value: `${PRODUCTS.length}+`,
+                value: `${products.length}+`,
                 label: 'Produk Kreatif Lokal',
               },
               {
                 icon: Layers,
-                value: `${CATEGORIES.length}`,
+                value: `${categories.length}`,
                 label: 'Kategori Utama Ekraf',
               },
               {

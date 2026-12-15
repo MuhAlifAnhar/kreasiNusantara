@@ -2,21 +2,21 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import { MapPin, Search, ArrowUpRight } from 'lucide-react';
-import { CREATORS } from '../data/creators';
-import { CATEGORIES } from '../data/categories';
+import { useApp } from '../context/AppContext';
 import { handleImageError } from '../utils/formatters';
 
 export default function MapPage() {
+  const { creators, categories } = useApp();
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const markersRef = useRef({});
 
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
-  const [activeCreatorId, setActiveCreatorId] = useState(CREATORS[0].id);
+  const [activeCreatorId, setActiveCreatorId] = useState(creators[0]?.id || '');
 
   const filteredCreators = useMemo(() => {
-    return CREATORS.filter((c) => {
+    return creators.filter((c) => {
       const matchSearch =
         c.name.toLowerCase().includes(search.toLowerCase()) ||
         c.location.toLowerCase().includes(search.toLowerCase());
@@ -24,7 +24,7 @@ export default function MapPage() {
         selectedCategory === 'Semua' || c.category === selectedCategory;
       return matchSearch && matchCategory;
     });
-  }, [search, selectedCategory]);
+  }, [creators, search, selectedCategory]);
 
   // Initialize Leaflet Map
   useEffect(() => {
@@ -122,7 +122,7 @@ export default function MapPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {['Semua', ...CATEGORIES.map((c) => c.name)].map((cat) => (
+          {['Semua', ...categories.map((c) => c.name)].map((cat) => (
             <button
               key={cat}
               type="button"

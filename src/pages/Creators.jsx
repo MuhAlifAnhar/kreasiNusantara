@@ -1,15 +1,15 @@
 import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
-import { CREATORS } from '../data/creators';
-import { CATEGORIES } from '../data/categories';
+import { useApp } from '../context/AppContext';
 import CreatorCard from '../components/creators/CreatorCard';
 
 export default function Creators() {
+  const { creators, categories } = useApp();
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
 
   const filteredCreators = useMemo(() => {
-    return CREATORS.filter((c) => {
+    return creators.filter((c) => {
       const matchSearch =
         c.name.toLowerCase().includes(search.toLowerCase()) ||
         c.owner.toLowerCase().includes(search.toLowerCase()) ||
@@ -18,7 +18,7 @@ export default function Creators() {
         selectedCategory === 'Semua' || c.category === selectedCategory;
       return matchSearch && matchCategory;
     });
-  }, [search, selectedCategory]);
+  }, [creators, search, selectedCategory]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 animate-fade-in">
@@ -49,7 +49,7 @@ export default function Creators() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {['Semua', ...CATEGORIES.map((c) => c.name)].map((cat) => (
+          {['Semua', ...categories.map((c) => c.name)].map((cat) => (
             <button
               key={cat}
               type="button"

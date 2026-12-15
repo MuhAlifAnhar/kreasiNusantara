@@ -9,8 +9,6 @@ import {
   Sparkles,
   Store,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
-import { CREATORS } from '../data/creators';
 import { useApp } from '../context/AppContext';
 import {
   buildWhatsAppUrl,
@@ -21,12 +19,19 @@ import ProductCard from '../components/products/ProductCard';
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const product = PRODUCTS.find((p) => p.id === id);
+  const {
+    products,
+    creators,
+    isFavorite,
+    toggleFavorite,
+    trackProductView,
+    showToast,
+  } = useApp();
+  const product = products.find((p) => p.id === id);
   const creator = product
-    ? CREATORS.find((c) => c.id === product.creatorId)
+    ? creators.find((c) => c.id === product.creatorId)
     : null;
 
-  const { isFavorite, toggleFavorite, trackProductView, showToast } = useApp();
   const [activeImage, setActiveImage] = useState(product?.image || '');
 
   useEffect(() => {
@@ -61,7 +66,7 @@ export default function ProductDetail() {
       ? product.gallery
       : [product.image];
 
-  const relatedProducts = PRODUCTS.filter(
+  const relatedProducts = products.filter(
     (p) => p.creatorId === product.creatorId && p.id !== product.id
   ).slice(0, 4);
 

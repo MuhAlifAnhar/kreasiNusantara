@@ -7,14 +7,14 @@ import {
   MapPin,
   MessageCircle,
 } from 'lucide-react';
-import { CREATORS } from '../data/creators';
-import { PRODUCTS } from '../data/products';
+import { useApp } from '../context/AppContext';
 import ProductCard from '../components/products/ProductCard';
 import { buildWhatsAppUrl, handleImageError } from '../utils/formatters';
 
 export default function CreatorDetail() {
   const { id } = useParams();
-  const creator = CREATORS.find((c) => c.id === id);
+  const { creators, products } = useApp();
+  const creator = creators.find((c) => c.id === id);
 
   if (!creator) {
     return (
@@ -33,7 +33,7 @@ export default function CreatorDetail() {
     );
   }
 
-  const creatorProducts = PRODUCTS.filter((p) => p.creatorId === creator.id);
+  const creatorProducts = products.filter((p) => p.creatorId === creator.id);
   const whatsappUrl = buildWhatsAppUrl(
     creator.whatsapp,
     `Halo ${creator.name}, saya mengenal usaha Anda melalui platform Kreasi Nusantara.`

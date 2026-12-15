@@ -1,18 +1,17 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Sparkles, Award, Flame, Clock, MapPin } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
 import { REGIONS } from '../data/categories';
 import { useApp } from '../context/AppContext';
 import ProductCard from '../components/products/ProductCard';
 
 export default function Recommendations() {
-  const { favorites, categoryScores, locationScores } = useApp();
+  const { products, favorites, categoryScores, locationScores } = useApp();
   const [selectedRegion, setSelectedRegion] = useState('Semua Lokasi');
 
   const favoriteProducts = useMemo(
-    () => PRODUCTS.filter((p) => favorites.includes(p.id)),
-    [favorites]
+    () => products.filter((p) => favorites.includes(p.id)),
+    [products, favorites]
   );
 
   // Determine top preferred category from LocalStorage scores
@@ -24,7 +23,7 @@ export default function Recommendations() {
 
   // Smart personalized recommendations
   const personalizedProducts = useMemo(() => {
-    return [...PRODUCTS]
+    return [...products]
       .map((product) => {
         const catScore = categoryScores[product.category] || 0;
         const locScore = locationScores[product.location] || 0;
@@ -35,30 +34,30 @@ export default function Recommendations() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 4)
       .map((item) => item.product);
-  }, [categoryScores, locationScores, favorites]);
+  }, [products, categoryScores, locationScores, favorites]);
 
   const editorPicks = useMemo(
-    () => PRODUCTS.filter((p) => p.isEditorPick).slice(0, 4),
-    []
+    () => products.filter((p) => p.isEditorPick).slice(0, 4),
+    [products]
   );
 
   const popularProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isPopular).slice(0, 4),
-    []
+    () => products.filter((p) => p.isPopular).slice(0, 4),
+    [products]
   );
 
   const newestProducts = useMemo(
     () =>
-      [...PRODUCTS]
+      [...products]
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
         .slice(0, 4),
-    []
+    [products]
   );
 
   const locationProducts = useMemo(() => {
-    if (selectedRegion === 'Semua Lokasi') return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter((p) => p.location === selectedRegion).slice(0, 4);
-  }, [selectedRegion]);
+    if (selectedRegion === 'Semua Lokasi') return products.slice(0, 4);
+    return products.filter((p) => p.location === selectedRegion).slice(0, 4);
+  }, [products, selectedRegion]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-16 animate-fade-in">
