@@ -9,9 +9,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C9A96E] text-[#123B2A]">
-                <Compass className="h-5 w-5" />
-              </div>
+              <img
+                src="./images/logo.png"
+                alt="Logo Kreasi Nusantara"
+                className="h-9 w-9 rounded-lg bg-white/95 p-0.5 object-contain"
+              />
               <div>
                 <p className="font-display text-lg font-bold tracking-tight text-[#F7F4EC]">
                   KREASI NUSANTARA

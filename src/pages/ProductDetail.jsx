@@ -9,6 +9,9 @@ import {
   Sparkles,
   Store,
   ShoppingBag,
+  Scale,
+  Star,
+  BookOpen,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
@@ -23,6 +26,11 @@ export default function ProductDetail() {
   const {
     products,
     creators,
+    culturalStories,
+    reviews,
+    addReview,
+    comparison,
+    toggleCompare,
     isFavorite,
     toggleFavorite,
     addToCart,
@@ -33,8 +41,27 @@ export default function ProductDetail() {
   const creator = product
     ? creators.find((c) => c.id === product.creatorId)
     : null;
+  const relatedStory = product
+    ? culturalStories.find((s) => s.relatedProductIds?.includes(product.id))
+    : null;
+
+  const productReviews = product
+    ? reviews.filter((r) => r.productId === product.id && r.status === 'Published')
+    : [];
+  const avgRating = productReviews.length
+    ? (
+        productReviews.reduce((sum, r) => sum + r.rating, 0) /
+        productReviews.length
+      ).toFixed(1)
+    : '0.0';
 
   const [activeImage, setActiveImage] = useState(product?.image || '');
+  const [revForm, setRevForm] = useState({
+    author: '',
+    rating: 5,
+    title: '',
+    comment: '',
+  });
 
   useEffect(() => {
     if (product) {
@@ -189,6 +216,15 @@ export default function ProductDetail() {
             <p className="mt-2.5 text-sm leading-relaxed text-[#242722]/85 italic">
               “{product.story}”
             </p>
+            {relatedStory && (
+              <Link
+                to={`/cultural-stories/${relatedStory.id}`}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#123B2A] hover:text-[#C66B45]"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Kenali Cerita Budayanya: {relatedStory.title} &rarr;</span>
+              </Link>
+            )}
           </div>
 
           {/* Creator Box */}
@@ -259,6 +295,19 @@ export default function ProductDetail() {
 
             <button
               type="button"
+              onClick={() => toggleCompare(product.id)}
+              className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-sm font-semibold transition ${
+                comparison.includes(product.id)
+                  ? 'border-[#C9A96E] bg-[#C9A96E] text-[#123B2A]'
+                  : 'border-[#242722]/20 bg-white text-[#242722] hover:border-[#123B2A]'
+              }`}
+            >
+              <Scale className="h-4 w-4" />
+              <span>Bandingkan</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleShare}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#242722]/20 bg-white px-4 py-3.5 text-sm font-semibold text-[#242722] transition hover:border-[#123B2A] hover:text-[#123B2A]"
               aria-label="Bagikan produk"
@@ -269,6 +318,144 @@ export default function ProductDetail() {
           </div>
         </div>
       </div>
+
+      {/* Ulasan Pembeli */}
+      <section className="mt-16 border-t border-[#242722]/10 pt-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-[#123B2A]">
+                Ulasan Pembeli
+              </h2>
+              <div className="mt-3 flex items-center gap-3">
+                <span className="font-display text-4xl font-bold text-[#123B2A]">
+                  {avgRating}
+                </span>
+                <div>
+                  <div className="flex items-center gap-1 text-[#C9A96E]">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        className={`h-4 w-4 ${
+                          n <= Math.round(Number(avgRating)) ? 'fill-current' : ''
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#242722]/65">
+                    Berdasarkan {productReviews.length} ulasan
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!revForm.author.trim() || !revForm.comment.trim()) return;
+                addReview({
+                  productId: product.id,
+                  author: revForm.author.trim(),
+                  rating: Number(revForm.rating),
+                  title: revForm.title.trim() || 'Ulasan Pembeli',
+                  comment: revForm.comment.trim(),
+                });
+                setRevForm({ author: '', rating: 5, title: '', comment: '' });
+              }}
+              className="rounded-2xl border border-[#242722]/10 bg-white p-5 space-y-3"
+            >
+              <h3 className="font-display text-lg font-bold text-[#123B2A]">
+                Tulis Ulasan
+              </h3>
+              <input
+                type="text"
+                required
+                placeholder="Nama Anda *"
+                value={revForm.author}
+                onChange={(e) => setRevForm({ ...revForm, author: e.target.value })}
+                className="w-full rounded-xl border border-[#242722]/15 px-3.5 py-2 text-sm focus:border-[#123B2A] focus:outline-none"
+              />
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-[#242722]/70">Rating:</span>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setRevForm({ ...revForm, rating: n })}
+                    className="p-1 text-[#C9A96E]"
+                  >
+                    <Star
+                      className={`h-5 w-5 ${n <= revForm.rating ? 'fill-current' : ''}`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <input
+                type="text"
+                placeholder="Judul ulasan"
+                value={revForm.title}
+                onChange={(e) => setRevForm({ ...revForm, title: e.target.value })}
+                className="w-full rounded-xl border border-[#242722]/15 px-3.5 py-2 text-sm focus:border-[#123B2A] focus:outline-none"
+              />
+              <textarea
+                rows={3}
+                required
+                placeholder="Bagikan pengalaman Anda *"
+                value={revForm.comment}
+                onChange={(e) => setRevForm({ ...revForm, comment: e.target.value })}
+                className="w-full rounded-xl border border-[#242722]/15 px-3.5 py-2 text-sm focus:border-[#123B2A] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[#123B2A] py-2.5 text-xs font-semibold text-[#F7F4EC] hover:bg-[#1B523B]"
+              >
+                Kirim Ulasan
+              </button>
+            </form>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            {productReviews.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#242722]/20 bg-white/60 p-8 text-center text-sm text-[#242722]/65">
+                Belum ada ulasan untuk produk ini. Jadilah yang pertama mengulas!
+              </div>
+            ) : (
+              productReviews.map((rev) => (
+                <div
+                  key={rev.id}
+                  className="rounded-2xl border border-[#242722]/10 bg-white p-5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="font-semibold text-sm text-[#123B2A]">{rev.author}</p>
+                      <p className="text-[11px] text-[#242722]/55">{rev.createdAt}</p>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                        rev.isDemo
+                          ? 'bg-[#EDE7D9] text-[#242722]/70'
+                          : 'bg-[#123B2A]/10 text-[#123B2A]'
+                      }`}
+                    >
+                      {rev.isDemo ? 'Ulasan Demo' : 'Ulasan Pengguna'}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-center gap-1 text-[#C9A96E]">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        className={`h-3.5 w-3.5 ${n <= rev.rating ? 'fill-current' : ''}`}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-2 font-semibold text-sm text-[#242722]">{rev.title}</p>
+                  <p className="mt-1 text-sm text-[#242722]/80">{rev.comment}</p>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* Related Products from same creator */}
       {relatedProducts.length > 0 && (

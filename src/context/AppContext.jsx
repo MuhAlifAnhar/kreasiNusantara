@@ -4,6 +4,9 @@ import { PRODUCTS as INITIAL_PRODUCTS } from '../data/products';
 import { CREATORS as INITIAL_CREATORS } from '../data/creators';
 import { CATEGORIES as INITIAL_CATEGORIES } from '../data/categories';
 import { INITIAL_ARTICLES } from '../data/articles';
+import { INITIAL_CULTURAL_STORIES } from '../data/culturalStories';
+import { INITIAL_COLLECTIONS } from '../data/collections';
+import { INITIAL_REVIEWS } from '../data/reviews';
 
 const AppContext = createContext(null);
 
@@ -13,6 +16,15 @@ export function AppProvider({ children }) {
   const [creators, setCreators] = useLocalStorage('kn_creators', INITIAL_CREATORS);
   const [categories, setCategories] = useLocalStorage('kn_categories', INITIAL_CATEGORIES);
   const [articles, setArticles] = useLocalStorage('kn_articles', INITIAL_ARTICLES);
+  const [culturalStories, setCulturalStories] = useLocalStorage(
+    'kn_cultural_stories',
+    INITIAL_CULTURAL_STORIES
+  );
+  const [collections, setCollections] = useLocalStorage(
+    'kn_collections',
+    INITIAL_COLLECTIONS
+  );
+  const [reviews, setReviews] = useLocalStorage('kn_reviews', INITIAL_REVIEWS);
   const [activityLogs, setActivityLogs] = useLocalStorage('kn_activity_logs', [
     {
       id: 'log-1',
@@ -34,6 +46,27 @@ export function AppProvider({ children }) {
   const [recentViews, setRecentViews] = useLocalStorage('kn_recent_views', []);
   const [cart, setCart] = useLocalStorage('kn_cart', []);
   const [orders, setOrders] = useLocalStorage('kn_orders', []);
+  const [comparison, setComparison] = useLocalStorage('kn_comparison', []);
+  const [followedCreators, setFollowedCreators] = useLocalStorage(
+    'kn_followed_creators',
+    []
+  );
+  const [notifications, setNotifications] = useLocalStorage('kn_notifications', []);
+  const [savedRoutes, setSavedRoutes] = useLocalStorage('kn_saved_routes', []);
+  const [productPreferences, setProductPreferences] = useLocalStorage(
+    'kn_product_preferences',
+    null
+  );
+  const [userProfile, setUserProfile] = useLocalStorage('kn_user_profile', {
+    name: 'Sahabat Nusantara',
+    city: 'Makassar',
+  });
+  const [userPoints, setUserPoints] = useLocalStorage('kn_user_points', 0);
+  const [userAchievements, setUserAchievements] = useLocalStorage(
+    'kn_user_achievements',
+    []
+  );
+  const [pointActions, setPointActions] = useLocalStorage('kn_point_actions', []);
   const [toast, setToast] = useState(null);
 
   const showToast = useCallback((message, type = 'success') => {
@@ -61,6 +94,22 @@ export function AppProvider({ children }) {
     [setActivityLogs]
   );
 
+  const awardPoints = useCallback(
+    (actionKey, points, label) => {
+      if (pointActions.includes(actionKey)) return false;
+      setPointActions((prev) => [...prev, actionKey]);
+      setUserPoints((prev) => prev + points);
+      if (label) {
+        setUserAchievements((prev) => [
+          { id: actionKey, label, points, time: new Date().toISOString() },
+          ...prev,
+        ]);
+      }
+      return true;
+    },
+    [pointActions, setPointActions, setUserPoints, setUserAchievements]
+  );
+
   // ================= FAVORITES & TRACKING =================
   const toggleFavorite = useCallback(
     (productId) => {
@@ -77,6 +126,7 @@ export function AppProvider({ children }) {
             ...locs,
             [product.location]: (locs[product.location] || 0) + 2,
           }));
+          awardPoints(`fav-${productId}`, 10, `Menyukai "${product.name}"`);
           showToast(`"${product.name}" ditambahkan ke favorit`);
         } else if (product) {
           showToast(`"${product.name}" dihapus dari favorit`, 'info');
@@ -84,7 +134,7 @@ export function AppProvider({ children }) {
         return next;
       });
     },
-    [products, setFavorites, setCategoryScores, setLocationScores, showToast]
+    [products, setFavorites, setCategoryScores, setLocationScores, awardPoints, showToast]
   );
 
   const trackProductView = useCallback(
@@ -99,8 +149,9 @@ export function AppProvider({ children }) {
         [product.location]: (locs[product.location] || 0) + 1,
       }));
       setRecentViews((prev) => [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 8));
+      awardPoints(`view-${product.id}`, 5, `Menjelajahi "${product.name}"`);
     },
-    [setCategoryScores, setLocationScores, setRecentViews]
+    [setCategoryScores, setLocationScores, setRecentViews, awardPoints]
   );
 
   const isFavorite = useCallback((productId) => favorites.includes(productId), [favorites]);
@@ -116,11 +167,23 @@ export function AppProvider({ children }) {
         createdAt: new Date().toISOString().split('T')[0],
       };
       setProducts((prev) => [newProduct, ...prev]);
+      if (followedCreators.includes(newProduct.creatorId)) {
+        setNotifications((prev) => [
+          {
+            id: `notif-${Date.now()}`,
+            message: `${newProduct.creatorName} menambahkan produk baru: "${newProduct.name}".`,
+            productId: newProduct.id,
+            read: false,
+            createdAt: new Date().toISOString(),
+          },
+          ...prev,
+        ]);
+      }
       logActivity('Tambah Produk', `Menambahkan "${newProduct.name}"`);
       showToast(`Produk "${newProduct.name}" berhasil ditambahkan`);
       return newProduct;
     },
-    [setProducts, logActivity, showToast]
+    [setProducts, followedCreators, setNotifications, logActivity, showToast]
   );
 
   const updateProduct = useCallback(
@@ -406,6 +469,191 @@ export function AppProvider({ children }) {
     [setOrders, logActivity, showToast]
   );
 
+  // ================= COMPARISON (MAX 3) =================
+  const toggleCompare = useCallback(
+    (productId) => {
+      const product = products.find((p) => p.id === productId);
+      setComparison((prev) => {
+        if (prev.includes(productId)) {
+          showToast(`"${product?.name}" dihapus dari perbandingan`, 'info');
+          return prev.filter((id) => id !== productId);
+        }
+        if (prev.length >= 3) {
+          showToast('Maksimal 3 produk dapat dibandingkan sekaligus', 'info');
+          return prev;
+        }
+        showToast(`"${product?.name}" ditambahkan ke perbandingan`);
+        return [...prev, productId];
+      });
+    },
+    [products, setComparison, showToast]
+  );
+
+  const clearComparison = useCallback(() => {
+    setComparison([]);
+    showToast('Daftar perbandingan dikosongkan', 'info');
+  }, [setComparison, showToast]);
+
+  // ================= CULTURAL STORIES CRUD =================
+  const addCulturalStory = useCallback(
+    (data) => {
+      const item = { ...data, id: `story-${Date.now()}` };
+      setCulturalStories((prev) => [item, ...prev]);
+      logActivity('Tambah Cerita Budaya', `Menambahkan "${item.title}"`);
+      showToast(`Cerita budaya "${item.title}" berhasil ditambahkan`);
+      return item;
+    },
+    [setCulturalStories, logActivity, showToast]
+  );
+
+  const updateCulturalStory = useCallback(
+    (id, data) => {
+      setCulturalStories((prev) =>
+        prev.map((s) => (s.id === id ? { ...s, ...data } : s))
+      );
+      logActivity('Edit Cerita Budaya', `Memperbarui "${data.title}"`);
+      showToast(`Cerita budaya "${data.title}" berhasil diperbarui`);
+    },
+    [setCulturalStories, logActivity, showToast]
+  );
+
+  const deleteCulturalStory = useCallback(
+    (id) => {
+      const target = culturalStories.find((s) => s.id === id);
+      setCulturalStories((prev) => prev.filter((s) => s.id !== id));
+      if (target) {
+        logActivity('Hapus Cerita Budaya', `Menghapus "${target.title}"`);
+        showToast(`Cerita budaya "${target.title}" berhasil dihapus`, 'info');
+      }
+    },
+    [culturalStories, setCulturalStories, logActivity, showToast]
+  );
+
+  // ================= COLLECTIONS CRUD =================
+  const addCollection = useCallback(
+    (data) => {
+      const slug =
+        data.slug ||
+        data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const item = { ...data, id: `col-${Date.now()}`, slug };
+      setCollections((prev) => [item, ...prev]);
+      logActivity('Tambah Koleksi', `Menambahkan koleksi "${item.name}"`);
+      showToast(`Koleksi "${item.name}" berhasil ditambahkan`);
+      return item;
+    },
+    [setCollections, logActivity, showToast]
+  );
+
+  const updateCollection = useCallback(
+    (id, data) => {
+      setCollections((prev) =>
+        prev.map((c) => (c.id === id ? { ...c, ...data } : c))
+      );
+      logActivity('Edit Koleksi', `Memperbarui koleksi "${data.name}"`);
+      showToast(`Koleksi "${data.name}" berhasil diperbarui`);
+    },
+    [setCollections, logActivity, showToast]
+  );
+
+  const deleteCollection = useCallback(
+    (id) => {
+      const target = collections.find((c) => c.id === id);
+      setCollections((prev) => prev.filter((c) => c.id !== id));
+      if (target) {
+        logActivity('Hapus Koleksi', `Menghapus koleksi "${target.name}"`);
+        showToast(`Koleksi "${target.name}" berhasil dihapus`, 'info');
+      }
+    },
+    [collections, setCollections, logActivity, showToast]
+  );
+
+  // ================= REVIEWS CRUD =================
+  const addReview = useCallback(
+    (data) => {
+      const newRev = {
+        ...data,
+        id: `rev-${Date.now()}`,
+        isDemo: false,
+        status: 'Published',
+        createdAt: new Date().toISOString().split('T')[0],
+      };
+      setReviews((prev) => [newRev, ...prev]);
+      showToast('Ulasan Anda berhasil dikirim!');
+      return newRev;
+    },
+    [setReviews, showToast]
+  );
+
+  const updateReviewStatus = useCallback(
+    (id, status) => {
+      setReviews((prev) =>
+        prev.map((r) => (r.id === id ? { ...r, status } : r))
+      );
+      showToast(`Status ulasan diubah menjadi ${status}`);
+    },
+    [setReviews, showToast]
+  );
+
+  const deleteReview = useCallback(
+    (id) => {
+      setReviews((prev) => prev.filter((r) => r.id !== id));
+      showToast('Ulasan berhasil dihapus', 'info');
+    },
+    [setReviews, showToast]
+  );
+
+  // ================= FOLLOW CREATORS & NOTIFICATIONS =================
+  const toggleFollowCreator = useCallback(
+    (creatorId) => {
+      const creator = creators.find((c) => c.id === creatorId);
+      setFollowedCreators((prev) => {
+        const exists = prev.includes(creatorId);
+        if (!exists && creator) {
+          awardPoints(`follow-${creatorId}`, 15, `Mengikuti "${creator.name}"`);
+          showToast(`Anda sekarang mengikuti ${creator.name}`);
+          return [...prev, creatorId];
+        }
+        if (creator) {
+          showToast(`Berhenti mengikuti ${creator.name}`, 'info');
+        }
+        return prev.filter((id) => id !== creatorId);
+      });
+    },
+    [creators, setFollowedCreators, awardPoints, showToast]
+  );
+
+  const markNotificationsRead = useCallback(() => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  }, [setNotifications]);
+
+  // ================= CREATIVE ROUTES =================
+  const saveRoute = useCallback(
+    (routeData) => {
+      const item = {
+        ...routeData,
+        id: `route-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+      };
+      setSavedRoutes((prev) => [item, ...prev]);
+      showToast(`Rute "${item.name}" berhasil disimpan`);
+      return item;
+    },
+    [setSavedRoutes, showToast]
+  );
+
+  const deleteSavedRoute = useCallback(
+    (id) => {
+      setSavedRoutes((prev) => prev.filter((r) => r.id !== id));
+      showToast('Rute tersimpan dihapus', 'info');
+    },
+    [setSavedRoutes, showToast]
+  );
+
+  const clearRecentViews = useCallback(() => {
+    setRecentViews([]);
+    showToast('Riwayat produk dilihat dikosongkan', 'info');
+  }, [setRecentViews, showToast]);
+
   return (
     <AppContext.Provider
       value={{
@@ -414,6 +662,9 @@ export function AppProvider({ children }) {
         creators,
         categories,
         articles,
+        culturalStories,
+        collections,
+        reviews,
         activityLogs,
         // CRUD
         addProduct,
@@ -428,6 +679,15 @@ export function AppProvider({ children }) {
         addArticle,
         updateArticle,
         deleteArticle,
+        addCulturalStory,
+        updateCulturalStory,
+        deleteCulturalStory,
+        addCollection,
+        updateCollection,
+        deleteCollection,
+        addReview,
+        updateReviewStatus,
+        deleteReview,
         // User interactions
         favorites,
         toggleFavorite,
@@ -436,6 +696,24 @@ export function AppProvider({ children }) {
         locationScores,
         recentViews,
         trackProductView,
+        clearRecentViews,
+        comparison,
+        toggleCompare,
+        clearComparison,
+        followedCreators,
+        toggleFollowCreator,
+        notifications,
+        markNotificationsRead,
+        savedRoutes,
+        saveRoute,
+        deleteSavedRoute,
+        productPreferences,
+        setProductPreferences,
+        userProfile,
+        setUserProfile,
+        userPoints,
+        userAchievements,
+        awardPoints,
         // Cart & Orders
         cart,
         cartCount,

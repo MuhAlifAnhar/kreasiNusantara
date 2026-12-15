@@ -6,6 +6,8 @@ import {
   Instagram,
   MapPin,
   MessageCircle,
+  UserPlus,
+  UserCheck,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import ProductCard from '../components/products/ProductCard';
@@ -13,8 +15,9 @@ import { buildWhatsAppUrl, handleImageError } from '../utils/formatters';
 
 export default function CreatorDetail() {
   const { id } = useParams();
-  const { creators, products } = useApp();
+  const { creators, products, followedCreators, toggleFollowCreator } = useApp();
   const creator = creators.find((c) => c.id === id);
+  const isFollowing = followedCreators.includes(id);
 
   if (!creator) {
     return (
@@ -87,6 +90,27 @@ export default function CreatorDetail() {
             </div>
 
             <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => toggleFollowCreator(creator.id)}
+                className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition ${
+                  isFollowing
+                    ? 'border-[#C9A96E] bg-[#C9A96E] text-[#123B2A]'
+                    : 'border-[#123B2A] bg-white text-[#123B2A] hover:bg-[#123B2A] hover:text-[#F7F4EC]'
+                }`}
+              >
+                {isFollowing ? (
+                  <>
+                    <UserCheck className="h-4 w-4" />
+                    <span>Following</span>
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="h-4 w-4" />
+                    <span>Follow</span>
+                  </>
+                )}
+              </button>
               <a
                 href={whatsappUrl}
                 target="_blank"

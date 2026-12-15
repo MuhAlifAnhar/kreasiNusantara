@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Heart, MapPin, ArrowUpRight, ShoppingBag } from 'lucide-react';
+import { Heart, MapPin, ArrowUpRight, ShoppingBag, Scale } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatRupiah, handleImageError } from '../../utils/formatters';
 
 export default function ProductCard({ product }) {
-  const { isFavorite, toggleFavorite, addToCart } = useApp();
+  const { isFavorite, toggleFavorite, addToCart, comparison, toggleCompare } = useApp();
   const favored = isFavorite(product.id);
+  const compared = comparison.includes(product.id);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#242722]/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -69,6 +70,19 @@ export default function ProductCard({ product }) {
           </span>
 
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => toggleCompare(product.id)}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
+                compared
+                  ? 'border-[#C9A96E] bg-[#C9A96E] text-[#123B2A]'
+                  : 'border-[#242722]/15 bg-white text-[#242722]/70 hover:border-[#123B2A] hover:text-[#123B2A]'
+              }`}
+              title="Bandingkan Produk"
+              aria-label={`Bandingkan ${product.name}`}
+            >
+              <Scale className="h-3.5 w-3.5" />
+            </button>
             <button
               type="button"
               onClick={() => addToCart(product, 1)}

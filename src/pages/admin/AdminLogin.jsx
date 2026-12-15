@@ -44,9 +44,11 @@ export default function AdminLogin() {
 
         <div className="rounded-3xl border border-[#242722]/10 bg-white p-8 shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#123B2A] text-[#C9A96E]">
-              <Compass className="h-6 w-6" />
-            </div>
+            <img
+              src="./images/logo.png"
+              alt="Logo Kreasi Nusantara"
+              className="h-11 w-11 rounded-xl object-contain"
+            />
             <div>
               <h1 className="font-display text-2xl font-bold text-[#123B2A]">
                 Admin Studio

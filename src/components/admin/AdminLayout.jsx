@@ -13,17 +13,46 @@ import {
   X,
   UserCheck,
   ShoppingBag,
+  BarChart3,
+  BookOpen,
+  Star,
+  FolderKanban,
 } from 'lucide-react';
 import { getAdminSession, logoutAdmin } from '../../utils/adminAuth';
 import { useApp } from '../../context/AppContext';
 
-const ADMIN_NAV = [
-  { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/admin/orders', label: 'Manajemen Pesanan', icon: ShoppingBag },
-  { to: '/admin/products', label: 'Produk', icon: Package },
-  { to: '/admin/creators', label: 'Pelaku Usaha', icon: Store },
-  { to: '/admin/categories', label: 'Kategori', icon: Layers },
-  { to: '/admin/articles', label: 'Artikel', icon: FileText },
+const ADMIN_GROUPS = [
+  {
+    title: 'MAIN',
+    items: [
+      { to: '/admin/dashboard', label: 'Dashboard Overview', icon: LayoutDashboard },
+      { to: '/admin/insights', label: 'Insight Ekraf', icon: BarChart3 },
+    ],
+  },
+  {
+    title: 'CATALOG',
+    items: [
+      { to: '/admin/products', label: 'Manajemen Produk', icon: Package },
+      { to: '/admin/creators', label: 'Manajemen Kreator', icon: Store },
+      { to: '/admin/categories', label: 'Manajemen Kategori', icon: Layers },
+      { to: '/admin/collections', label: 'Manajemen Koleksi', icon: FolderKanban },
+    ],
+  },
+  {
+    title: 'CONTENT',
+    items: [
+      { to: '/admin/articles', label: 'Manajemen Artikel', icon: FileText },
+      { to: '/admin/stories', label: 'Cerita Budaya', icon: BookOpen },
+    ],
+  },
+  {
+    title: 'COMMUNITY',
+    items: [{ to: '/admin/reviews', label: 'Manajemen Ulasan', icon: Star }],
+  },
+  {
+    title: 'TRANSACTION',
+    items: [{ to: '/admin/orders', label: 'Manajemen Pesanan', icon: ShoppingBag }],
+  },
 ];
 
 export default function AdminLayout({ title, subtitle, actions, children }) {
@@ -67,9 +96,11 @@ export default function AdminLayout({ title, subtitle, actions, children }) {
       >
         <div className="flex items-center justify-between border-b border-[#F7F4EC]/10 px-5 py-5">
           <Link to="/admin/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C9A96E] text-[#123B2A]">
-              <Compass className="h-5 w-5" />
-            </div>
+            <img
+              src="./images/logo.png"
+              alt="Logo Kreasi Nusantara"
+              className="h-9 w-9 rounded-lg bg-white/95 p-0.5 object-contain"
+            />
             <div className="leading-none">
               <p className="font-display text-base font-bold tracking-tight">
                 KREASI NUSANTARA
@@ -88,23 +119,32 @@ export default function AdminLayout({ title, subtitle, actions, children }) {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-5">
-          {ADMIN_NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                  isActive
-                    ? 'bg-[#C9A96E] text-[#123B2A] font-semibold shadow-sm'
-                    : 'text-[#F7F4EC]/80 hover:bg-white/10 hover:text-white'
-                }`
-              }
-            >
-              <item.icon className="h-4 w-4 shrink-0" />
-              <span>{item.label}</span>
-            </NavLink>
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
+          {ADMIN_GROUPS.map((group) => (
+            <div key={group.title}>
+              <p className="px-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#C9A96E]/75">
+                {group.title}
+              </p>
+              <div className="mt-1.5 space-y-1">
+                {group.items.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setSidebarOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                        isActive
+                          ? 'bg-[#C9A96E] text-[#123B2A] font-semibold shadow-sm'
+                          : 'text-[#F7F4EC]/80 hover:bg-white/10 hover:text-white'
+                      }`
+                    }
+                  >
+                    <item.icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
 
