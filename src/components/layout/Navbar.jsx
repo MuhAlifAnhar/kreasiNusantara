@@ -1,0 +1,145 @@
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X, Heart, Sparkles, Compass } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Beranda' },
+  { to: '/explore', label: 'Jelajahi Produk' },
+  { to: '/creators', label: 'Kreator' },
+  { to: '/map', label: 'Peta UMKM' },
+  { to: '/recommendations', label: 'Rekomendasi' },
+  { to: '/about', label: 'Tentang Kami' },
+];
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { favorites } = useApp();
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#242722]/10 bg-[#F7F4EC]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <Link
+          to="/"
+          className="group flex items-center gap-2.5 focus:outline-none"
+          aria-label="Kreasi Nusantara Beranda"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#123B2A] text-[#C9A96E] transition-transform duration-300 group-hover:scale-105">
+            <Compass className="h-5 w-5" />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-lg font-bold tracking-tight text-[#123B2A]">
+              KREASI NUSANTARA
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C66B45]">
+              Ekraf Sulawesi Selatan
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#123B2A]/10 text-[#123B2A] font-semibold'
+                    : 'text-[#242722]/80 hover:bg-[#123B2A]/5 hover:text-[#123B2A]'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Right Actions */}
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link
+            to="/recommendations"
+            className="relative flex items-center gap-1.5 rounded-lg border border-[#242722]/15 bg-white/70 px-3 py-2 text-sm font-medium text-[#242722] transition hover:border-[#C66B45] hover:text-[#C66B45]"
+            title="Produk Favorit & Rekomendasi"
+          >
+            <Heart className="h-4 w-4 text-[#C66B45]" />
+            <span>Favorit</span>
+            {favorites.length > 0 && (
+              <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C66B45] px-1.5 text-[11px] font-semibold text-white">
+                {favorites.length}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            to="/explore"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#123B2A] px-4 py-2 text-sm font-semibold text-[#F7F4EC] shadow-sm transition hover:bg-[#1B523B]"
+          >
+            <Sparkles className="h-4 w-4 text-[#C9A96E]" />
+            <span>Jelajahi Sekarang</span>
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            to="/recommendations"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/70 text-[#242722]"
+            aria-label="Favorit"
+          >
+            <Heart className="h-4 w-4 text-[#C66B45]" />
+            {favorites.length > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C66B45] px-1 text-[10px] font-bold text-white">
+                {favorites.length}
+              </span>
+            )}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/70 text-[#242722]"
+            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-[#242722]/10 bg-[#F7F4EC] px-4 py-4 lg:hidden animate-fade-in">
+          <nav className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                    isActive
+                      ? 'bg-[#123B2A] text-[#F7F4EC]'
+                      : 'text-[#242722] hover:bg-[#123B2A]/10'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <Link
+              to="/explore"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#C66B45] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Jelajahi Sekarang</span>
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
