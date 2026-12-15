@@ -332,9 +332,9 @@ export const PRODUCTS = [
     story:
       'Daun lontar yang dahulu digunakan untuk menulis naskah kuno kini diolah menjadi kriya ramah lingkungan oleh pengrajin pesisir.',
     image:
-      'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
     ],
     creatorId: 'creator-8',
     creatorName: 'Anyaman Lontar Takalar',

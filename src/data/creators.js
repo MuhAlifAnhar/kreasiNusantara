@@ -176,7 +176,7 @@ export const CREATORS = [
     avatar:
       'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80',
     coverImage:
-      'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
     whatsapp: '6285348008808',
     social: {
       instagram: '@anyamanlontar.id',
