@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Heart, Sparkles, Compass } from 'lucide-react';
+import { Menu, X, Heart, Sparkles, Compass, ShoppingBag } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 const NAV_LINKS = [
@@ -14,7 +14,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { favorites } = useApp();
+  const { favorites, cartCount } = useApp();
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#242722]/10 bg-[#F7F4EC]/95 backdrop-blur-md">
@@ -61,6 +61,20 @@ export default function Navbar() {
         {/* Right Actions */}
         <div className="hidden items-center gap-3 lg:flex">
           <Link
+            to="/cart"
+            className="relative flex items-center gap-1.5 rounded-lg border border-[#242722]/15 bg-white/70 px-3 py-2 text-sm font-medium text-[#242722] transition hover:border-[#123B2A] hover:text-[#123B2A]"
+            title="Keranjang Belanja"
+          >
+            <ShoppingBag className="h-4 w-4 text-[#123B2A]" />
+            <span>Keranjang</span>
+            {cartCount > 0 && (
+              <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#123B2A] px-1.5 text-[11px] font-semibold text-[#F7F4EC]">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+          <Link
             to="/recommendations"
             className="relative flex items-center gap-1.5 rounded-lg border border-[#242722]/15 bg-white/70 px-3 py-2 text-sm font-medium text-[#242722] transition hover:border-[#C66B45] hover:text-[#C66B45]"
             title="Produk Favorit & Rekomendasi"
@@ -85,6 +99,18 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            to="/cart"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/70 text-[#242722]"
+            aria-label="Keranjang"
+          >
+            <ShoppingBag className="h-4 w-4 text-[#123B2A]" />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#123B2A] px-1 text-[10px] font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
           <Link
             to="/recommendations"
             className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#242722]/15 bg-white/70 text-[#242722]"
@@ -129,6 +155,13 @@ export default function Navbar() {
                 {link.label}
               </NavLink>
             ))}
+            <Link
+              to="/my-orders"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#242722] hover:bg-[#123B2A]/10"
+            >
+              Riwayat Pesanan
+            </Link>
             <Link
               to="/explore"
               onClick={() => setMobileOpen(false)}

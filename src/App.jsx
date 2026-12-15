@@ -13,9 +13,14 @@ import CreatorDetail from './pages/CreatorDetail';
 import MapPage from './pages/Map';
 import Recommendations from './pages/Recommendations';
 import About from './pages/About';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import OrderSuccess from './pages/OrderSuccess';
+import MyOrders from './pages/MyOrders';
 
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminOrders from './pages/admin/AdminOrders';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCreators from './pages/admin/AdminCreators';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -46,11 +51,16 @@ export default function App() {
           <Route path="/map" element={<PublicLayout><MapPage /></PublicLayout>} />
           <Route path="/recommendations" element={<PublicLayout><Recommendations /></PublicLayout>} />
           <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
+          <Route path="/cart" element={<PublicLayout><Cart /></PublicLayout>} />
+          <Route path="/checkout" element={<PublicLayout><Checkout /></PublicLayout>} />
+          <Route path="/order-success/:orderId" element={<PublicLayout><OrderSuccess /></PublicLayout>} />
+          <Route path="/my-orders" element={<PublicLayout><MyOrders /></PublicLayout>} />
 
           {/* Admin Routes */}
           <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/creators" element={<AdminCreators />} />
           <Route path="/admin/categories" element={<AdminCategories />} />

@@ -12,12 +12,14 @@ import {
   Menu,
   X,
   UserCheck,
+  ShoppingBag,
 } from 'lucide-react';
 import { getAdminSession, logoutAdmin } from '../../utils/adminAuth';
 import { useApp } from '../../context/AppContext';
 
 const ADMIN_NAV = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin/orders', label: 'Manajemen Pesanan', icon: ShoppingBag },
   { to: '/admin/products', label: 'Produk', icon: Package },
   { to: '/admin/creators', label: 'Pelaku Usaha', icon: Store },
   { to: '/admin/categories', label: 'Kategori', icon: Layers },

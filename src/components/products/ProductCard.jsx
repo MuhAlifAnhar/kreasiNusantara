@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { Heart, MapPin, ArrowUpRight } from 'lucide-react';
+import { Heart, MapPin, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatRupiah, handleImageError } from '../../utils/formatters';
 
 export default function ProductCard({ product }) {
-  const { isFavorite, toggleFavorite } = useApp();
+  const { isFavorite, toggleFavorite, addToCart } = useApp();
   const favored = isFavorite(product.id);
 
   return (
@@ -63,18 +63,29 @@ export default function ProductCard({ product }) {
           </Link>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#242722]/10 pt-4">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#242722]/10 pt-4">
           <span className="text-base font-bold text-[#123B2A]">
             {formatRupiah(product.price)}
           </span>
 
-          <Link
-            to={`/product/${product.id}`}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#F7F4EC] px-3 py-1.5 text-xs font-semibold text-[#123B2A] transition hover:bg-[#123B2A] hover:text-[#F7F4EC]"
-          >
-            <span>Detail</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => addToCart(product, 1)}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#123B2A] text-[#F7F4EC] transition hover:bg-[#1B523B]"
+              title="Tambah ke Keranjang"
+              aria-label={`Tambah ${product.name} ke keranjang`}
+            >
+              <ShoppingBag className="h-3.5 w-3.5" />
+            </button>
+            <Link
+              to={`/product/${product.id}`}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#F7F4EC] px-3 py-1.5 text-xs font-semibold text-[#123B2A] transition hover:bg-[#123B2A] hover:text-[#F7F4EC]"
+            >
+              <span>Detail</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

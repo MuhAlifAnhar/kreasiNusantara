@@ -8,6 +8,7 @@ import {
   Share2,
   Sparkles,
   Store,
+  ShoppingBag,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
@@ -24,6 +25,7 @@ export default function ProductDetail() {
     creators,
     isFavorite,
     toggleFavorite,
+    addToCart,
     trackProductView,
     showToast,
   } = useApp();
@@ -222,14 +224,23 @@ export default function ProductDetail() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => addToCart(product, 1)}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#123B2A] px-6 py-3.5 text-sm font-semibold text-[#F7F4EC] shadow-sm transition hover:bg-[#1B523B]"
+            >
+              <ShoppingBag className="h-4 w-4 text-[#C9A96E]" />
+              <span>Tambah ke Keranjang</span>
+            </button>
+
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#123B2A] px-6 py-3.5 text-sm font-semibold text-[#F7F4EC] shadow-sm transition hover:bg-[#1B523B]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#123B2A] bg-white px-5 py-3.5 text-sm font-semibold text-[#123B2A] transition hover:bg-[#123B2A] hover:text-[#F7F4EC]"
             >
-              <MessageCircle className="h-4 w-4 text-[#C9A96E]" />
-              <span>Hubungi Penjual via WhatsApp</span>
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp</span>
             </a>
 
             <button

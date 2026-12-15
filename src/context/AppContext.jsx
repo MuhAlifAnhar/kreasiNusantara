@@ -32,6 +32,8 @@ export function AppProvider({ children }) {
   });
   const [locationScores, setLocationScores] = useLocalStorage('kn_location_scores', {});
   const [recentViews, setRecentViews] = useLocalStorage('kn_recent_views', []);
+  const [cart, setCart] = useLocalStorage('kn_cart', []);
+  const [orders, setOrders] = useLocalStorage('kn_orders', []);
   const [toast, setToast] = useState(null);
 
   const showToast = useCallback((message, type = 'success') => {
@@ -298,6 +300,112 @@ export function AppProvider({ children }) {
     [articles, setArticles, logActivity, showToast]
   );
 
+  // ================= CART & ORDERS =================
+  const addToCart = useCallback(
+    (product, qty = 1) => {
+      if (!product) return;
+      setCart((prev) => {
+        const existing = prev.find((item) => item.productId === product.id);
+        if (existing) {
+          return prev.map((item) =>
+            item.productId === product.id
+              ? { ...item, quantity: item.quantity + qty }
+              : item
+          );
+        }
+        return [
+          ...prev,
+          {
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            creatorName: product.creatorName,
+            location: product.location,
+            quantity: qty,
+          },
+        ];
+      });
+      showToast(`"${product.name}" ditambahkan ke keranjang`);
+    },
+    [setCart, showToast]
+  );
+
+  const updateCartQuantity = useCallback(
+    (productId, quantity) => {
+      if (quantity <= 0) {
+        setCart((prev) => prev.filter((item) => item.productId !== productId));
+        return;
+      }
+      setCart((prev) =>
+        prev.map((item) =>
+          item.productId === productId ? { ...item, quantity } : item
+        )
+      );
+    },
+    [setCart]
+  );
+
+  const removeFromCart = useCallback(
+    (productId) => {
+      setCart((prev) => prev.filter((item) => item.productId !== productId));
+      showToast('Produk dihapus dari keranjang', 'info');
+    },
+    [setCart, showToast]
+  );
+
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, [setCart]);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartSubtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  const createOrder = useCallback(
+    (orderPayload) => {
+      const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        id: `KN-${dateStr}-${rand}`,
+        ...orderPayload,
+        status: 'Menunggu Konfirmasi',
+        createdAt: new Date().toISOString(),
+      };
+      setOrders((prev) => [newOrder, ...prev]);
+      setCart([]);
+      logActivity(
+        'Pesanan Baru',
+        `Pesanan ${newOrder.id} oleh ${newOrder.customer.name}`
+      );
+      showToast(`Pesanan ${newOrder.id} berhasil dibuat!`);
+      return newOrder;
+    },
+    [setOrders, setCart, logActivity, showToast]
+  );
+
+  const updateOrderStatus = useCallback(
+    (orderId, status) => {
+      setOrders((prev) =>
+        prev.map((o) => (o.id === orderId ? { ...o, status } : o))
+      );
+      logActivity('Update Status Pesanan', `${orderId} → ${status}`);
+      showToast(`Status pesanan ${orderId} diubah menjadi "${status}"`);
+    },
+    [setOrders, logActivity, showToast]
+  );
+
+  const deleteOrder = useCallback(
+    (orderId) => {
+      setOrders((prev) => prev.filter((o) => o.id !== orderId));
+      logActivity('Hapus Pesanan', `Menghapus pesanan ${orderId}`);
+      showToast(`Pesanan ${orderId} berhasil dihapus`, 'info');
+    },
+    [setOrders, logActivity, showToast]
+  );
+
   return (
     <AppContext.Provider
       value={{
@@ -328,6 +436,18 @@ export function AppProvider({ children }) {
         locationScores,
         recentViews,
         trackProductView,
+        // Cart & Orders
+        cart,
+        cartCount,
+        cartSubtotal,
+        addToCart,
+        updateCartQuantity,
+        removeFromCart,
+        clearCart,
+        orders,
+        createOrder,
+        updateOrderStatus,
+        deleteOrder,
         toast,
         showToast,
       }}
